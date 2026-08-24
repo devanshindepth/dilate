@@ -5,6 +5,8 @@ __pycache__/
 .venv/
 build/
 dist/
+*.lock
+uv.lock
 
 # Environments & secrets
 .env
