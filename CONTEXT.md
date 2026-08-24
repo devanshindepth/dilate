@@ -80,7 +80,9 @@ Temporal ledger: SQLite (runs, seams, hypotheses, missions, findings, approvals)
 ## Current status
 
 - [x] Plan written (see `docs/PLAN.md`)
-- [ ] Day 1 — scaffold, sandbox image, clock control (faketime + shim), FastMCP server, TrueForge registration
+- [x] Day 1 — scaffold ✅ · clock plan engine (`timeline.py`, `faketime.py`) ✅ 45 tests ·
+      Python shim module-level patch + hard-exit on failure ✅ · JS shim ✅ ·
+      ledger schema ✅ · FastMCP server ✅ · sandbox image build → verify live warp next
 - [ ] Day 2 — Scout scanner (tree-sitter queries per class)
 - [ ] Day 3 — first end-to-end thread on `fixtures/py-expiry` (hand-written hypothesis)
 - [ ] Day 4 — warp scenarios for all five classes
