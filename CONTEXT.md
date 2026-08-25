@@ -80,17 +80,15 @@ Temporal ledger: SQLite (runs, seams, hypotheses, missions, findings, approvals)
 ## Current status
 
 - [x] Plan written (see `docs/PLAN.md`)
-- [x] Day 1 — scaffold ✅ · clock plan engine (`timeline.py`, `faketime.py`) ✅ 45 tests ·
-      Python shim module-level patch + hard-exit on failure ✅ · JS shim ✅ ·
-      ledger schema ✅ · FastMCP server ✅ · sandbox image build → verify live warp next
-- [ ] Day 2 — Scout scanner (tree-sitter queries per class)
+- [x] Day 1 — scaffold, sandbox image, clock control (faketime + shim), FastMCP server ✅
+- [x] Day 2 — Scout scanner (`dilate_scan`) with 5 AST bug-class detectors + CLI ✅ 50 tests
 - [ ] Day 3 — first end-to-end thread on `fixtures/py-expiry` (hand-written hypothesis)
 - [ ] Day 4 — warp scenarios for all five classes
 - [ ] Day 5 — TrueForge subagent wiring + approval gate + session resume
 - [ ] Day 6 — JS support, golden-corpus eval numbers, Scribe report
 - [ ] Day 7 — demo polish, cost dashboard, tag v0.1
 
-## Day-1 lessons (do not relearn these)
+## Day-2 lessons (do not relearn these)
 
 - CPython imports `sitecustomize` by bare name — the shim FILE must be named
   `sitecustomize.py` (a `python_sitecustomize.py` copy is silently inert).
