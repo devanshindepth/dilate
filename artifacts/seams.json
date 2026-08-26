@@ -1,0 +1,213 @@
+{
+  "schema": "dilate.seams/1",
+  "repo": "fixtures",
+  "seams": [
+    {
+      "seam_id": "SEAM-js-0001",
+      "kind": "tz_naive",
+      "lang": "js",
+      "path": "js-expiry/driver.js",
+      "line": 16,
+      "symbol": "main",
+      "snippet": "new Date()"
+    },
+    {
+      "seam_id": "SEAM-js-0002",
+      "kind": "tz_naive",
+      "lang": "js",
+      "path": "js-expiry/src/billing/renewal.js",
+      "line": 18,
+      "symbol": "isActive",
+      "snippet": "new Date()"
+    },
+    {
+      "seam_id": "SEAM-js-0003",
+      "kind": "expiry",
+      "lang": "js",
+      "path": "js-expiry/src/billing/renewal.js",
+      "line": 21,
+      "symbol": "isActive",
+      "snippet": "new Date(\"2027-03-01\" + \"T00:00:00Z\")"
+    },
+    {
+      "seam_id": "SEAM-js-0004",
+      "kind": "tz_naive",
+      "lang": "js",
+      "path": "js-expiry/src/billing/renewal.js",
+      "line": 28,
+      "symbol": "processRenewals",
+      "snippet": "new Date()"
+    },
+    {
+      "seam_id": "SEAM-js-0005",
+      "kind": "tz_naive",
+      "lang": "js",
+      "path": "js-tznaive/driver.js",
+      "line": 11,
+      "symbol": "main",
+      "snippet": "new Date()"
+    },
+    {
+      "seam_id": "SEAM-js-0006",
+      "kind": "tz_naive",
+      "lang": "js",
+      "path": "js-tznaive/src/orders/stamps.js",
+      "line": 12,
+      "symbol": "stampOrder",
+      "snippet": "new Date()"
+    },
+    {
+      "seam_id": "SEAM-js-0007",
+      "kind": "tz_naive",
+      "lang": "js",
+      "path": "js-tznaive/src/orders/stamps.js",
+      "line": 28,
+      "symbol": "dayRolledOver",
+      "snippet": "new Date()"
+    },
+    {
+      "seam_id": "SEAM-py-0008",
+      "kind": "tz_naive",
+      "lang": "py",
+      "path": "py-calendar/driver.py",
+      "line": 18,
+      "symbol": "main",
+      "snippet": "datetime.now"
+    },
+    {
+      "seam_id": "SEAM-py-0009",
+      "kind": "tz_naive",
+      "lang": "py",
+      "path": "py-calendar/driver.py",
+      "line": 21,
+      "symbol": "main",
+      "snippet": "datetime.now"
+    },
+    {
+      "seam_id": "SEAM-py-0010",
+      "kind": "calendar_math",
+      "lang": "py",
+      "path": "py-calendar/src/invoices/cycles.py",
+      "line": 22,
+      "symbol": "next_invoice_date",
+      "snippet": "paid_through.replace(month=paid_through.month + 1)"
+    },
+    {
+      "seam_id": "SEAM-py-0011",
+      "kind": "calendar_math",
+      "lang": "py",
+      "path": "py-calendar/src/invoices/cycles.py",
+      "line": 28,
+      "symbol": "next_invoice_date",
+      "snippet": "paid_through.replace(month=month,day=min(paid_through.day, last))"
+    },
+    {
+      "seam_id": "SEAM-py-0012",
+      "kind": "sched_drift",
+      "lang": "py",
+      "path": "py-cron/src/jobs/nightly.py",
+      "line": 9,
+      "symbol": "",
+      "snippet": "\"0 2 * * *\""
+    },
+    {
+      "seam_id": "SEAM-py-0013",
+      "kind": "dst_arith",
+      "lang": "py",
+      "path": "py-dst/src/scheduling/meetings.py",
+      "line": 22,
+      "symbol": "next_daily_meeting",
+      "snippet": "stored_instant.astimezone(timezone.utc) + timedelta(days=1)"
+    },
+    {
+      "seam_id": "SEAM-py-0014",
+      "kind": "expiry",
+      "lang": "py",
+      "path": "py-expiry/driver.py",
+      "line": 19,
+      "symbol": "main",
+      "snippet": "datetime(2030, 1, 1)"
+    },
+    {
+      "seam_id": "SEAM-py-0015",
+      "kind": "expiry",
+      "lang": "py",
+      "path": "py-expiry/driver.py",
+      "line": 20,
+      "symbol": "main",
+      "snippet": "datetime(2026, 9, 1)"
+    },
+    {
+      "seam_id": "SEAM-py-0016",
+      "kind": "tz_naive",
+      "lang": "py",
+      "path": "py-expiry/driver.py",
+      "line": 24,
+      "symbol": "main",
+      "snippet": "datetime.now"
+    },
+    {
+      "seam_id": "SEAM-py-0017",
+      "kind": "expiry",
+      "lang": "py",
+      "path": "py-expiry/src/billing/renewal.py",
+      "line": 10,
+      "symbol": "",
+      "snippet": "datetime(2027, 3, 1, 0, 0, 0)"
+    },
+    {
+      "seam_id": "SEAM-py-0018",
+      "kind": "tz_naive",
+      "lang": "py",
+      "path": "py-expiry/src/billing/renewal.py",
+      "line": 23,
+      "symbol": "is_active",
+      "snippet": "datetime.now"
+    },
+    {
+      "seam_id": "SEAM-py-0019",
+      "kind": "tz_naive",
+      "lang": "py",
+      "path": "py-expiry/src/billing/renewal.py",
+      "line": 23,
+      "symbol": "is_active",
+      "snippet": "datetime.now"
+    },
+    {
+      "seam_id": "SEAM-py-0020",
+      "kind": "tz_naive",
+      "lang": "py",
+      "path": "py-expiry/src/billing/renewal.py",
+      "line": 33,
+      "symbol": "process_renewals",
+      "snippet": "datetime.now"
+    },
+    {
+      "seam_id": "SEAM-py-0021",
+      "kind": "dst_arith",
+      "lang": "py",
+      "path": "py-expiry/src/billing/renewal.py",
+      "line": 41,
+      "symbol": "process_renewals",
+      "snippet": "sub.paid_until + RENEWAL_WINDOW"
+    },
+    {
+      "seam_id": "SEAM-py-0022",
+      "kind": "tz_naive",
+      "lang": "py",
+      "path": "py-tznaive/src/orders/stamps.py",
+      "line": 18,
+      "symbol": "stamp_order",
+      "snippet": "datetime.now"
+    },
+    {
+      "seam_id": "SEAM-py-0023",
+      "kind": "tz_naive",
+      "lang": "py",
+      "path": "py-tznaive/src/orders/stamps.py",
+      "line": 28,
+      "symbol": "day_rolled_over",
+      "snippet": "datetime.now"
+    }
+  ]
+}
