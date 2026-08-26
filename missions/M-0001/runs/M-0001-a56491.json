@@ -1,0 +1,106 @@
+{
+  "schema": "dilate.runs/1",
+  "run_id": "M-0001-a56491",
+  "mission_id": "M-0001",
+  "hypothesis_id": "HYP-0001",
+  "klass": "expiry",
+  "claim": "Subscription.is_active flips from True to False exactly at the HARDCODED_CUTOFF wall time 2027-03-01T00:00:00 local, so a customer whose paid_until is still in the future silently loses access the instant the clock crosses the hardcoded cutoff.",
+  "seam_ids": [
+    "SEAM-py-0004",
+    "SEAM-py-0005"
+  ],
+  "boundary_instant": "2027-02-28T23:59:59+00:00",
+  "diverged": true,
+  "diff": {
+    "active_flags": {
+      "baseline": {
+        "cust-001": true,
+        "cust-002": true
+      },
+      "warped": {
+        "cust-001": true,
+        "cust-002": false
+      }
+    },
+    "charges": {
+      "baseline": [
+        {
+          "customer": "cust-002",
+          "amount_cents": 4900,
+          "charged_at": "2026-08-24T12:17:56.824111"
+        }
+      ],
+      "warped": []
+    },
+    "paid_until": {
+      "baseline": {
+        "cust-001": "2030-01-01T00:00:00",
+        "cust-002": "2026-10-01T00:00:00"
+      },
+      "warped": {
+        "cust-001": "2030-01-01T00:00:00",
+        "cust-002": "2026-09-01T00:00:00"
+      }
+    },
+    "total_charged_cents": {
+      "baseline": 4900,
+      "warped": 0
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T12:17:56.824131",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-0001"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T12:17:56.824131",
+        "active_flags": {
+          "cust-001": true,
+          "cust-002": true
+        },
+        "paid_until": {
+          "cust-001": "2030-01-01T00:00:00",
+          "cust-002": "2026-10-01T00:00:00"
+        },
+        "charges": [
+          {
+            "customer": "cust-002",
+            "amount_cents": 4900,
+            "charged_at": "2026-08-24T12:17:56.824111"
+          }
+        ],
+        "total_charged_cents": 4900
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2027-02-28T23:59:59+00:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2027-02-28T23:59:59+00:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<+0000>0"
+      },
+      "exit_code": 0,
+      "stderr": "[dilate] mission=M-0001-w virtual-epoch=2027-02-28T23:59:59+00:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2027-02-28T23:59:59+00:00 mode=fixed rate=1.0",
+      "snapshot": {
+        "clock_now": "2027-02-28T23:59:59",
+        "active_flags": {
+          "cust-001": true,
+          "cust-002": false
+        },
+        "paid_until": {
+          "cust-001": "2030-01-01T00:00:00",
+          "cust-002": "2026-09-01T00:00:00"
+        },
+        "charges": [],
+        "total_charged_cents": 0
+      }
+    }
+  ]
+}

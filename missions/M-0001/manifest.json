@@ -1,0 +1,23 @@
+{
+  "schema": "dilate.mission-manifest/1",
+  "mission_id": "M-0001",
+  "hypothesis_id": "HYP-0001",
+  "klass": "expiry",
+  "claim": "Subscription.is_active flips from True to False exactly at the HARDCODED_CUTOFF wall time 2027-03-01T00:00:00 local, so a customer whose paid_until is still in the future silently loses access the instant the clock crosses the hardcoded cutoff.",
+  "seam_ids": [
+    "SEAM-py-0004",
+    "SEAM-py-0005"
+  ],
+  "boundary_instants": [
+    "2027-02-28T23:59:59+00:00",
+    "2027-03-01T00:00:01+00:00"
+  ],
+  "priority": 0.9,
+  "image": "dilate/base:latest",
+  "workspace": "/workspace",
+  "repo_hostpath": "D:/coding/dilate/fixtures/py-expiry",
+  "driver_cmd": [
+    "python",
+    "driver.py"
+  ]
+}
