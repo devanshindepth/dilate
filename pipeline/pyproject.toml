@@ -1,0 +1,18 @@
+[project]
+name = "dilate-pipe"
+version = "0.1.0"
+description = "Dilate pipeline stages — temporal ledger, Harness Builder, Warper, Reducer"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dilate_pipe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
