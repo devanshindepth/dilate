@@ -1,0 +1,20 @@
+{
+  "id": "F-0005",
+  "run_id": "RUN-20260824-085333",
+  "mission_id": "M-0001",
+  "hypothesis_id": "HYP-0001",
+  "seam_ids": [
+    "SEAM-py-0004",
+    "SEAM-py-0005"
+  ],
+  "klass": "expiry",
+  "title": "Subscription.is_active flips from True to False exactly at the HARDCODED_CUTOFF wall time 2027-03-01T00:00:00 local, so a customer whose paid_until is still in the future silently loses access the instant the clock crosses the hardcoded cutoff.",
+  "t_baseline": "2026-08-24T08:53:34.070300",
+  "t_warped": "2027-02-28T23:59:59+00:00",
+  "divergence": "active_flags: {'cust-001': True, 'cust-002': True} -> {'cust-001': True, 'cust-002': False}; charges: [{'customer': 'cust-002', 'amount_cents': 4900, 'charged_at': '2026-08-24T08:53:34.070285'}] -> []; paid_until: {'cust-001': '2030-01-01T00:00:00', 'cust-002': '2026-10-01T00:00:00'} -> {'cust-001': '2030-01-01T00:00:00', 'cust-002': '2026-09-01T00:00:00'}; total_charged_cents: 4900 -> 0",
+  "repro_cmd": "docker run --rm -v \"D:/coding/dilate/fixtures/py-expiry:/workspace\" -w /workspace -e DILATE_MISSION_ID=repro-M-0001 -e LD_PRELOAD=/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1 -e FAKETIME_NO_CACHE=1 -e \"FAKETIME=2027-02-28 23:59:59\" -e DILATE_EPOCH=\"2027-02-28T23:59:59+00:00\" -e DILATE_MODE=fixed dilate/base:latest python driver.py",
+  "severity": "high",
+  "confidence": 0.98,
+  "reducer_evidence_path": "D:\\coding\\dilate\\findings\\F-0005.evidence.json",
+  "human_status": "unreviewed"
+}

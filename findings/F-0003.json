@@ -1,0 +1,19 @@
+{
+  "id": "F-0003",
+  "run_id": "RUN-20260824-083754",
+  "mission_id": "M-0002",
+  "hypothesis_id": "HYP-0002",
+  "seam_ids": [
+    "SEAM-py-0008"
+  ],
+  "klass": "dst_arith",
+  "title": "process_renewals gates charging on a naive wall-clock window (paid_until - now < RENEWAL_WINDOW timedelta(days=30)) evaluated at DST-flavored local instants: eligibility flips abruptly across the 2026 spring-forward/fall-back boundaries, and the RENEWAL_WINDOW extension at renewal.py:41 is pure naive duration math whose drift only manifests once callers pass tz-aware datetimes (Day-4 scenario).",
+  "t_baseline": "2026-08-24T08:37:55.887569",
+  "t_warped": "2026-03-07T12:00:00-05:00",
+  "divergence": "charges: [{'customer': 'cust-002', 'amount_cents': 4900, 'charged_at': '2026-08-24T08:37:55.887551'}] -> []; paid_until: {'cust-001': '2030-01-01T00:00:00', 'cust-002': '2026-10-01T00:00:00'} -> {'cust-001': '2030-01-01T00:00:00', 'cust-002': '2026-09-01T00:00:00'}; total_charged_cents: 4900 -> 0",
+  "repro_cmd": "docker run --rm -v \"D:/coding/dilate/fixtures/py-expiry:/workspace\" -w /workspace -e DILATE_MISSION_ID=repro-M-0002 -e LD_PRELOAD=/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1 -e FAKETIME_NO_CACHE=1 -e \"FAKETIME=2026-03-07 12:00:00\" dilate/base:latest python driver.py",
+  "severity": "medium",
+  "confidence": 0.96,
+  "reducer_evidence_path": "D:\\coding\\dilate\\findings\\F-0003.evidence.json",
+  "human_status": "unreviewed"
+}
