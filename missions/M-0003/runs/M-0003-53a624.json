@@ -1,0 +1,93 @@
+{
+  "schema": "dilate.runs/1",
+  "run_id": "M-0003-53a624",
+  "mission_id": "M-0003",
+  "hypothesis_id": "HYP-0003",
+  "klass": "dst_arith",
+  "claim": "next_daily_meeting advances a tz-aware 09:00 America/New_York meeting with timedelta(days=1) \u2014 fixed UTC-duration arithmetic \u2014 so when the anchor's +1d window crosses the 2026-03-08 spring-forward fold the 'daily' meeting lands at 10:00 local (on_time flips True->False, probe.is_dst flips False->True); the same walk is clean before the fold.",
+  "seam_ids": [
+    "SEAM-py-0002"
+  ],
+  "boundary_instant": "2026-03-07T09:00:00[America/New_York]",
+  "diverged": true,
+  "diff": {
+    "anchor_local": {
+      "baseline": "2026-08-24T09:00:00-04:00",
+      "warped": "2026-03-07T09:00:00-05:00"
+    },
+    "next_local_iso": {
+      "baseline": "2026-08-25T09:00:00-04:00",
+      "warped": "2026-03-08T09:00:00-04:00"
+    },
+    "next_utc": {
+      "baseline": "2026-08-25T09:00:00-04:00",
+      "warped": "2026-03-08T09:00:00-04:00"
+    },
+    "probe": {
+      "baseline": {
+        "offset_hours": -4.0,
+        "local_hour": 8,
+        "is_dst": true,
+        "local_date": "2026-08-24"
+      },
+      "warped": {
+        "offset_hours": -5.0,
+        "local_hour": 9,
+        "is_dst": false,
+        "local_date": "2026-03-07"
+      }
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T12:18:00.481830+00:00",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-0003"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T12:18:00.481830+00:00",
+        "anchor_local": "2026-08-24T09:00:00-04:00",
+        "next_utc": "2026-08-25T09:00:00-04:00",
+        "next_local_iso": "2026-08-25T09:00:00-04:00",
+        "next_local_hour": 9,
+        "next_on_time": true,
+        "probe": {
+          "offset_hours": -4.0,
+          "local_hour": 8,
+          "is_dst": true,
+          "local_date": "2026-08-24"
+        }
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2026-03-07T09:00:00-05:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2026-03-07T09:00:00-05:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "America/New_York"
+      },
+      "exit_code": 0,
+      "stderr": "[dilate] mission=M-0003-w virtual-epoch=2026-03-07T09:00:00-05:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2026-03-07T09:00:00-05:00 mode=fixed rate=1.0",
+      "snapshot": {
+        "clock_now": "2026-03-07T14:00:00+00:00",
+        "anchor_local": "2026-03-07T09:00:00-05:00",
+        "next_utc": "2026-03-08T09:00:00-04:00",
+        "next_local_iso": "2026-03-08T09:00:00-04:00",
+        "next_local_hour": 9,
+        "next_on_time": true,
+        "probe": {
+          "offset_hours": -5.0,
+          "local_hour": 9,
+          "is_dst": false,
+          "local_date": "2026-03-07"
+        }
+      }
+    }
+  ]
+}

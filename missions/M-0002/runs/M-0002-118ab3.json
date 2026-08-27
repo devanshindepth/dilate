@@ -1,0 +1,95 @@
+{
+  "schema": "dilate.runs/1",
+  "run_id": "M-0002-118ab3",
+  "mission_id": "M-0002",
+  "hypothesis_id": "HYP-0002",
+  "klass": "dst_arith",
+  "claim": "process_renewals gates charging on a naive wall-clock window (paid_until - now < RENEWAL_WINDOW timedelta(days=30)) evaluated at DST-flavored local instants: eligibility flips abruptly across the 2026 spring-forward/fall-back boundaries, and the RENEWAL_WINDOW extension at renewal.py:41 is pure naive duration math whose drift only manifests once callers pass tz-aware datetimes (Day-4 scenario).",
+  "seam_ids": [
+    "SEAM-py-0008"
+  ],
+  "boundary_instant": "2026-03-07T12:00:00-05:00",
+  "diverged": true,
+  "diff": {
+    "charges": {
+      "baseline": [
+        {
+          "customer": "cust-002",
+          "amount_cents": 4900,
+          "charged_at": "2026-08-24T12:16:23.671369"
+        }
+      ],
+      "warped": []
+    },
+    "paid_until": {
+      "baseline": {
+        "cust-001": "2030-01-01T00:00:00",
+        "cust-002": "2026-10-01T00:00:00"
+      },
+      "warped": {
+        "cust-001": "2030-01-01T00:00:00",
+        "cust-002": "2026-09-01T00:00:00"
+      }
+    },
+    "total_charged_cents": {
+      "baseline": 4900,
+      "warped": 0
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T12:16:23.671388",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-0002"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T12:16:23.671388",
+        "active_flags": {
+          "cust-001": true,
+          "cust-002": true
+        },
+        "paid_until": {
+          "cust-001": "2030-01-01T00:00:00",
+          "cust-002": "2026-10-01T00:00:00"
+        },
+        "charges": [
+          {
+            "customer": "cust-002",
+            "amount_cents": 4900,
+            "charged_at": "2026-08-24T12:16:23.671369"
+          }
+        ],
+        "total_charged_cents": 4900
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2026-03-07T12:00:00-05:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2026-03-07T12:00:00-05:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<-0500>5"
+      },
+      "exit_code": 0,
+      "stderr": "[dilate] mission=M-0002-w virtual-epoch=2026-03-07T12:00:00-05:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2026-03-07T12:00:00-05:00 mode=fixed rate=1.0",
+      "snapshot": {
+        "clock_now": "2026-03-07T12:00:00",
+        "active_flags": {
+          "cust-001": true,
+          "cust-002": true
+        },
+        "paid_until": {
+          "cust-001": "2030-01-01T00:00:00",
+          "cust-002": "2026-09-01T00:00:00"
+        },
+        "charges": [],
+        "total_charged_cents": 0
+      }
+    }
+  ]
+}

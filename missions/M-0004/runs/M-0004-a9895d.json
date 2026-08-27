@@ -1,0 +1,78 @@
+{
+  "schema": "dilate.runs/1",
+  "run_id": "M-0004-a9895d",
+  "mission_id": "M-0004",
+  "hypothesis_id": "HYP-0004",
+  "klass": "tz_naive",
+  "claim": "stamp_order reads naive datetime.now() and labels it UTC (stamped_utc), and the business-day cutoff (hour < 6) rides the same naive clock: warping from 06:15Z (cutoff passed, night_batch False) back to 05:45Z (still night, night_batch True) flips the batch decision while rewriting the order's stamped hour/date \u2014 an order stamped at these two clock positions takes different business paths.",
+  "seam_ids": [
+    "SEAM-py-0001",
+    "SEAM-py-0002"
+  ],
+  "boundary_instant": "2027-01-15T06:15:00+00:00",
+  "diverged": true,
+  "diff": {
+    "container_tz": {
+      "baseline": "(unset)",
+      "warped": "<+0000>0"
+    },
+    "stamp_date": {
+      "baseline": "2026-08-24",
+      "warped": "2027-01-15"
+    },
+    "stamp_hour": {
+      "baseline": 12,
+      "warped": 6
+    },
+    "stamped_at": {
+      "baseline": "2026-08-24T12:26:42.106075",
+      "warped": "2027-01-15T06:15:00"
+    },
+    "stamped_utc": {
+      "baseline": "2026-08-24T12:26:42.106075Z",
+      "warped": "2027-01-15T06:15:00Z"
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T12:26:42.106065+00:00",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-0004"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T12:26:42.106065+00:00",
+        "container_tz": "(unset)",
+        "stamped_at": "2026-08-24T12:26:42.106075",
+        "stamped_utc": "2026-08-24T12:26:42.106075Z",
+        "stamp_hour": 12,
+        "stamp_date": "2026-08-24",
+        "night_batch": false
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2027-01-15T06:15:00+00:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2027-01-15T06:15:00+00:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<+0000>0"
+      },
+      "exit_code": 0,
+      "stderr": "[dilate] mission=M-0004-w virtual-epoch=2027-01-15T06:15:00+00:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2027-01-15T06:15:00+00:00 mode=fixed rate=1.0",
+      "snapshot": {
+        "clock_now": "2027-01-15T06:15:00+00:00",
+        "container_tz": "<+0000>0",
+        "stamped_at": "2027-01-15T06:15:00",
+        "stamped_utc": "2027-01-15T06:15:00Z",
+        "stamp_hour": 6,
+        "stamp_date": "2027-01-15",
+        "night_batch": false
+      }
+    }
+  ]
+}
