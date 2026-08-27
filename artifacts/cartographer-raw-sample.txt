@@ -1,0 +1,80 @@
+[
+  {
+    "hyp_id": "HYP-driver-expiry-2026-09-01",
+    "seam_ids": ["SEAM-py-0002", "SEAM-py-0003"],
+    "claim": "The driver changes from its pre-expiry behavior to its expired behavior when the naive current time crosses 2026-09-01.",
+    "boundary_instants": [
+      "2026-08-31T23:59:59+00:00",
+      "2026-09-01T00:00:00+00:00"
+    ],
+    "klass": "expiry",
+    "priority": 0.85,
+    "fixture": "fixtures/py-expiry",
+    "driver_hint": "python driver.py"
+  },
+  {
+    "hyp_id": "HYP-driver-expiry-2030-01-01",
+    "seam_ids": ["SEAM-py-0001", "SEAM-py-0003"],
+    "claim": "The driver changes behavior when the naive current time crosses the hard-coded 2030-01-01 expiry boundary.",
+    "boundary_instants": [
+      "2029-12-31T23:59:59+00:00",
+      "2030-01-01T00:00:00+00:00"
+    ],
+    "klass": "expiry",
+    "priority": 0.7,
+    "fixture": "fixtures/py-expiry",
+    "driver_hint": "python driver.py"
+  },
+  {
+    "hyp_id": "HYP-renewal-expiry-2027-03-01",
+    "seam_ids": ["SEAM-py-0004", "SEAM-py-0005", "SEAM-py-0007"],
+    "claim": "A subscription changes from active to inactive, and renewal processing changes accordingly, when the naive current time reaches 2027-03-01 00:00:00.",
+    "boundary_instants": [
+      "2027-02-28T23:59:59+00:00",
+      "2027-03-01T00:00:00+00:00"
+    ],
+    "klass": "expiry",
+    "priority": 0.95,
+    "fixture": "fixtures/py-expiry",
+    "driver_hint": "python driver.py"
+  },
+  {
+    "hyp_id": "HYP-renewal-naive-zone-shift",
+    "seam_ids": ["SEAM-py-0005", "SEAM-py-0006", "SEAM-py-0007"],
+    "claim": "The renewal active-state or processing result differs at the same UTC instant when the local timezone changes because datetime.now is interpreted as a naive wall-clock value.",
+    "boundary_instants": [
+      "2027-03-01T00:00:00+00:00",
+      "2027-02-28T19:00:00-05:00"
+    ],
+    "klass": "tz_naive",
+    "priority": 0.9,
+    "fixture": "fixtures/py-tznaive",
+    "driver_hint": "python driver.py"
+  },
+  {
+    "hyp_id": "HYP-renewal-window-spring-dst",
+    "seam_ids": ["SEAM-py-0008"],
+    "claim": "A renewal window computed by adding a fixed timedelta to paid_until differs by one wall-clock hour across the America/New_York spring-forward transition.",
+    "boundary_instants": [
+      "2027-03-14T01:59:59[America/New_York]",
+      "2027-03-14T03:00:00[America/New_York]"
+    ],
+    "klass": "dst_arith",
+    "priority": 0.8,
+    "fixture": "fixtures/py-dst",
+    "driver_hint": "python driver.py"
+  },
+  {
+    "hyp_id": "HYP-renewal-window-fall-dst",
+    "seam_ids": ["SEAM-py-0008"],
+    "claim": "A renewal window computed by adding a fixed timedelta to paid_until differs by one wall-clock hour across the America/New_York fall-back transition.",
+    "boundary_instants": [
+      "2027-11-07T01:59:59[America/New_York]",
+      "2027-11-07T02:00:00[America/New_York]"
+    ],
+    "klass": "dst_arith",
+    "priority": 0.75,
+    "fixture": "fixtures/py-dst",
+    "driver_hint": "python driver.py"
+  }
+]
