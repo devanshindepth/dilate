@@ -1,0 +1,21 @@
+name: dilate-orchestrator
+description: Master orchestrator for Dilate temporal QA engineer.
+model: inherit
+subagents:
+  - scout
+  - cartographer
+  - harness-builder
+  - warper
+  - reducer
+  - scribe
+tools:
+  - dilate-clock:sandbox_create
+  - dilate-clock:clock_warp
+  - dilate-clock:clock_step
+  - dilate-clock:clock_set_tz
+  - dilate-clock:exec_cmd
+  - dilate-clock:sandbox_destroy
+approval_checkpoints:
+  - pr_open
+  - issue_comment
+  - notify_team
