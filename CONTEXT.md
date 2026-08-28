@@ -82,12 +82,13 @@ Temporal ledger: SQLite (runs, seams, hypotheses, missions, findings, approvals)
 - [x] Plan written (see `docs/PLAN.md`)
 - [x] Day 1 — scaffold, sandbox image, clock control (faketime + shim), FastMCP server ✅
 - [x] Day 2 — Scout scanner (`dilate_scan`) with 5 AST bug-class detectors + CLI ✅
-- [x] Day 3 — Cartographer + Harness Builder + Warper + Reducer E2E pipeline on `fixtures/py-expiry` ✅ 100 tests
-- [ ] Day 5 — TrueForge subagent wiring + approval gate + session resume
+- [x] Day 3 — Cartographer + Harness Builder + Warper + Reducer E2E pipeline on `fixtures/py-expiry` ✅
+- [x] Day 4 — Dynamic warp scenarios and fixtures for all 5 canonical bug classes ✅
+- [x] Day 5 — TrueForge subagents (6), SQLite temporal ledger persistence, human approval gates ✅ 140 tests
 - [ ] Day 6 — JS support, golden-corpus eval numbers, Scribe report
 - [ ] Day 7 — demo polish, cost dashboard, tag v0.1
 
-## Day-4 lessons (do not relearn these)
+## Day-5 lessons (do not relearn these)
 
 - CPython imports `sitecustomize` by bare name — the shim FILE must be named
   `sitecustomize.py` (a `python_sitecustomize.py` copy is silently inert).
