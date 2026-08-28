@@ -1,0 +1,66 @@
+{
+  "schema": "dilate.runs/1",
+  "run_id": "M-0008-fe02e2",
+  "mission_id": "M-0008",
+  "hypothesis_id": "HYP-0008",
+  "klass": "tz_naive",
+  "claim": "dayRolledOver gates the night batch on the LOCAL clock hour (<6) while stampOrder presents local-rendered fields as UTC: warping from a post-cutoff instant back to a pre-06:00 one flips night_batch while stamped_at stays pinned \u2014 the business path depends on wall rendering, not absolute time.",
+  "seam_ids": [
+    "SEAM-js-0006",
+    "SEAM-js-0005"
+  ],
+  "boundary_instant": "2027-01-15T06:15:00+00:00",
+  "diverged": true,
+  "diff": {
+    "container_tz": {
+      "baseline": "(unset)",
+      "warped": "<+0000>0"
+    },
+    "stamped_at": {
+      "baseline": "2026-08-24T14:29:57",
+      "warped": "2027-01-15T06:15:00"
+    },
+    "stamped_utc": {
+      "baseline": "2026-08-24T14:29:57Z",
+      "warped": "2027-01-15T06:15:00Z"
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T14:29:57.915Z",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-0008"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T14:29:57.915Z",
+        "container_tz": "(unset)",
+        "stamped_at": "2026-08-24T14:29:57",
+        "stamped_utc": "2026-08-24T14:29:57Z",
+        "night_batch": false
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2027-01-15T06:15:00+00:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2027-01-15T06:15:00+00:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<+0000>0"
+      },
+      "exit_code": 0,
+      "stderr": "[dilate] mission=M-0008-w virtual-epoch=2027-01-15T06:15:00+00:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2027-01-15T06:15:00+00:00 mode=fixed rate=1",
+      "snapshot": {
+        "clock_now": "2027-01-15T06:15:00.000Z",
+        "container_tz": "<+0000>0",
+        "stamped_at": "2027-01-15T06:15:00",
+        "stamped_utc": "2027-01-15T06:15:00Z",
+        "night_batch": false
+      }
+    }
+  ]
+}

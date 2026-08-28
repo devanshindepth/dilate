@@ -1,0 +1,75 @@
+{
+  "schema": "dilate.runs/1",
+  "run_id": "M-dule-8349ac",
+  "mission_id": "M-dule",
+  "hypothesis_id": "HYP-cron-dst-schedule",
+  "klass": "sched_drift",
+  "claim": "The 02:00 cron job executes at different UTC times across DST and may skip or duplicate a local 02:00 occurrence.",
+  "seam_ids": [
+    "SEAM-py-0005"
+  ],
+  "boundary_instant": "2026-03-08T07:00:00+00:00",
+  "diverged": true,
+  "diff": {
+    "drift_hours": {
+      "baseline": 7,
+      "warped": 1
+    },
+    "ny_local_hour": {
+      "baseline": 9,
+      "warped": 3
+    },
+    "ny_local_iso": {
+      "baseline": "2026-08-24T09:20:28.658600-04:00",
+      "warped": "2026-03-08T03:00:00-04:00"
+    },
+    "utc_hour": {
+      "baseline": 13,
+      "warped": 7
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T13:20:28.658600+00:00",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-dule"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T13:20:28.658600+00:00",
+        "cron": "0 2 * * *",
+        "fired_this_tick": false,
+        "rows_written": 0,
+        "utc_hour": 13,
+        "ny_local_iso": "2026-08-24T09:20:28.658600-04:00",
+        "ny_local_hour": 9,
+        "drift_hours": 7
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2026-03-08T07:00:00+00:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2026-03-08T07:00:00+00:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<+0000>0"
+      },
+      "exit_code": 0,
+      "stderr": "[dilate] mission=M-dule-w virtual-epoch=2026-03-08T07:00:00+00:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2026-03-08T07:00:00+00:00 mode=fixed rate=1.0",
+      "snapshot": {
+        "clock_now": "2026-03-08T07:00:00+00:00",
+        "cron": "0 2 * * *",
+        "fired_this_tick": false,
+        "rows_written": 0,
+        "utc_hour": 7,
+        "ny_local_iso": "2026-03-08T03:00:00-04:00",
+        "ny_local_hour": 3,
+        "drift_hours": 1
+      }
+    }
+  ]
+}

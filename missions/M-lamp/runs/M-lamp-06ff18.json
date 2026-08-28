@@ -1,0 +1,69 @@
+{
+  "schema": "dilate.runs/1",
+  "run_id": "M-lamp-06ff18",
+  "mission_id": "M-lamp",
+  "hypothesis_id": "HYP-calendar-day-clamp",
+  "klass": "calendar_math",
+  "claim": "A billing date on the 29th, 30th, or 31st is clamped to the final day of shorter months instead of preserving the original day.",
+  "seam_ids": [
+    "SEAM-py-0004"
+  ],
+  "boundary_instant": "2028-02-01T00:00:00+00:00",
+  "diverged": true,
+  "diff": {
+    "clock_today": {
+      "baseline": "2026-08-24",
+      "warped": "2028-02-01"
+    },
+    "next_invoice_date": {
+      "baseline": "2026-09-24",
+      "warped": "2028-03-01"
+    },
+    "next_invoice_month": {
+      "baseline": 9,
+      "warped": 3
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T13:20:17.165136",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-lamp"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T13:20:17.165136",
+        "clock_today": "2026-08-24",
+        "next_invoice_date": "2026-09-24",
+        "next_invoice_month": 9,
+        "cycle_day_preserved": true,
+        "clamp_applied": false,
+        "amount_due_cents": 4900
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2028-02-01T00:00:00+00:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2028-02-01T00:00:00+00:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<+0000>0"
+      },
+      "exit_code": 0,
+      "stderr": "[dilate] mission=M-lamp-w virtual-epoch=2028-02-01T00:00:00+00:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2028-02-01T00:00:00+00:00 mode=fixed rate=1.0",
+      "snapshot": {
+        "clock_now": "2028-02-01T00:00:00",
+        "clock_today": "2028-02-01",
+        "next_invoice_date": "2028-03-01",
+        "next_invoice_month": 3,
+        "cycle_day_preserved": true,
+        "clamp_applied": false,
+        "amount_due_cents": 4900
+      }
+    }
+  ]
+}

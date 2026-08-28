@@ -1,0 +1,82 @@
+{
+  "schema": "dilate.runs/1",
+  "run_id": "M-ight-58f513",
+  "mission_id": "M-ight",
+  "hypothesis_id": "HYP-order-local-midnight",
+  "klass": "tz_naive",
+  "claim": "Orders stamped around local midnight receive different dates and rollover decisions when the naive clock is interpreted in UTC versus the business timezone.",
+  "seam_ids": [
+    "SEAM-py-0015",
+    "SEAM-py-0016"
+  ],
+  "boundary_instant": "2026-08-25T00:00:00+00:00",
+  "diverged": true,
+  "diff": {
+    "container_tz": {
+      "baseline": "(unset)",
+      "warped": "<+0000>0"
+    },
+    "night_batch": {
+      "baseline": false,
+      "warped": true
+    },
+    "stamp_date": {
+      "baseline": "2026-08-24",
+      "warped": "2026-08-25"
+    },
+    "stamp_hour": {
+      "baseline": 13,
+      "warped": 0
+    },
+    "stamped_at": {
+      "baseline": "2026-08-24T13:20:30.862210",
+      "warped": "2026-08-25T00:00:00"
+    },
+    "stamped_utc": {
+      "baseline": "2026-08-24T13:20:30.862210Z",
+      "warped": "2026-08-25T00:00:00Z"
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T13:20:30.862202+00:00",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-ight"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T13:20:30.862202+00:00",
+        "container_tz": "(unset)",
+        "stamped_at": "2026-08-24T13:20:30.862210",
+        "stamped_utc": "2026-08-24T13:20:30.862210Z",
+        "stamp_hour": 13,
+        "stamp_date": "2026-08-24",
+        "night_batch": false
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2026-08-25T00:00:00+00:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2026-08-25T00:00:00+00:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<+0000>0"
+      },
+      "exit_code": 0,
+      "stderr": "[dilate] mission=M-ight-w virtual-epoch=2026-08-25T00:00:00+00:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2026-08-25T00:00:00+00:00 mode=fixed rate=1.0",
+      "snapshot": {
+        "clock_now": "2026-08-25T00:00:00+00:00",
+        "container_tz": "<+0000>0",
+        "stamped_at": "2026-08-25T00:00:00",
+        "stamped_utc": "2026-08-25T00:00:00Z",
+        "stamp_hour": 0,
+        "stamp_date": "2026-08-25",
+        "night_batch": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "dilate.mission-manifest/1",
+  "mission_id": "M-ight",
+  "hypothesis_id": "HYP-order-local-midnight",
+  "klass": "tz_naive",
+  "claim": "Orders stamped around local midnight receive different dates and rollover decisions when the naive clock is interpreted in UTC versus the business timezone.",
+  "seam_ids": [
+    "SEAM-py-0015",
+    "SEAM-py-0016"
+  ],
+  "boundary_instants": [
+    "2026-08-24T23:59:59+00:00",
+    "2026-08-25T00:00:00+00:00"
+  ],
+  "priority": 0.77,
+  "image": "dilate/base:latest",
+  "workspace": "/workspace",
+  "repo_hostpath": "D:/coding/dilate/fixtures/py-tznaive",
+  "driver_cmd": [
+    "python",
+    "driver.py"
+  ]
+}

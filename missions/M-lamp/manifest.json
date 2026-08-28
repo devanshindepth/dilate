@@ -1,0 +1,22 @@
+{
+  "schema": "dilate.mission-manifest/1",
+  "mission_id": "M-lamp",
+  "hypothesis_id": "HYP-calendar-day-clamp",
+  "klass": "calendar_math",
+  "claim": "A billing date on the 29th, 30th, or 31st is clamped to the final day of shorter months instead of preserving the original day.",
+  "seam_ids": [
+    "SEAM-py-0004"
+  ],
+  "boundary_instants": [
+    "2028-01-31T23:59:59+00:00",
+    "2028-02-01T00:00:00+00:00"
+  ],
+  "priority": 0.74,
+  "image": "dilate/base:latest",
+  "workspace": "/workspace",
+  "repo_hostpath": "D:/coding/dilate/fixtures/py-calendar",
+  "driver_cmd": [
+    "python",
+    "driver.py"
+  ]
+}

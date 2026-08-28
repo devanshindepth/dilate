@@ -1,0 +1,83 @@
+{
+  "schema": "dilate.runs/1",
+  "run_id": "M-0006-48fb73",
+  "mission_id": "M-0006",
+  "hypothesis_id": "HYP-0006",
+  "klass": "sched_drift",
+  "claim": "the nightly CRON '0 2 * * *' is evaluated against container UTC while the promise is 02:00 America/New_York wall time: warping across the 2026 fall-back fold changes ny_local_hour/drift_hours by one hour for the identical 02:00Z fire (20 vs 19 hours of drift), proving the schedule drifts with DST even though the cron string never changes.",
+  "seam_ids": [
+    "SEAM-py-0001"
+  ],
+  "boundary_instant": "2026-11-01T02:00:00+00:00",
+  "diverged": true,
+  "diff": {
+    "drift_hours": {
+      "baseline": 6,
+      "warped": 20
+    },
+    "fired_this_tick": {
+      "baseline": false,
+      "warped": true
+    },
+    "ny_local_hour": {
+      "baseline": 8,
+      "warped": 22
+    },
+    "ny_local_iso": {
+      "baseline": "2026-08-24T08:26:46.509456-04:00",
+      "warped": "2026-10-31T22:00:00-04:00"
+    },
+    "rows_written": {
+      "baseline": 0,
+      "warped": 137
+    },
+    "utc_hour": {
+      "baseline": 12,
+      "warped": 2
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T12:26:46.509456+00:00",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-0006"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T12:26:46.509456+00:00",
+        "cron": "0 2 * * *",
+        "fired_this_tick": false,
+        "rows_written": 0,
+        "utc_hour": 12,
+        "ny_local_iso": "2026-08-24T08:26:46.509456-04:00",
+        "ny_local_hour": 8,
+        "drift_hours": 6
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2026-11-01T02:00:00+00:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2026-11-01T02:00:00+00:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<+0000>0"
+      },
+      "exit_code": 0,
+      "stderr": "[dilate] mission=M-0006-w virtual-epoch=2026-11-01T02:00:00+00:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2026-11-01T02:00:00+00:00 mode=fixed rate=1.0",
+      "snapshot": {
+        "clock_now": "2026-11-01T02:00:00+00:00",
+        "cron": "0 2 * * *",
+        "fired_this_tick": true,
+        "rows_written": 137,
+        "utc_hour": 2,
+        "ny_local_iso": "2026-10-31T22:00:00-04:00",
+        "ny_local_hour": 22,
+        "drift_hours": 20
+      }
+    }
+  ]
+}

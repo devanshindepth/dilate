@@ -1,0 +1,22 @@
+{
+  "schema": "dilate.mission-manifest/1",
+  "mission_id": "M--dst",
+  "hypothesis_id": "HYP-renewal-window-dst",
+  "klass": "dst_arith",
+  "claim": "Adding the renewal window across a DST transition produces an eligibility instant whose local wall-clock time differs by one hour from the intended deadline.",
+  "seam_ids": [
+    "SEAM-py-0014"
+  ],
+  "boundary_instants": [
+    "2027-03-14T06:59:59+00:00",
+    "2027-03-14T07:00:00+00:00"
+  ],
+  "priority": 0.68,
+  "image": "dilate/base:latest",
+  "workspace": "/workspace",
+  "repo_hostpath": "D:/coding/dilate/fixtures/py-expiry",
+  "driver_cmd": [
+    "python",
+    "driver.py"
+  ]
+}

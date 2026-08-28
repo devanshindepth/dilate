@@ -1,0 +1,22 @@
+{
+  "schema": "dilate.mission-manifest/1",
+  "mission_id": "M-0007",
+  "hypothesis_id": "HYP-0007",
+  "klass": "expiry",
+  "claim": "Subscription.isActive compares new Date(HARDCODED_CUTOFF + 'T00:00:00Z') against the wall clock: crossing the hardcoded 2027-03-01 boundary flips every subscription's active flag to false and silently stops all renewals charging.",
+  "seam_ids": [
+    "SEAM-js-0003"
+  ],
+  "boundary_instants": [
+    "2027-02-28T23:59:59+00:00",
+    "2027-03-01T00:00:01+00:00"
+  ],
+  "priority": 0.9,
+  "image": "dilate/base:latest",
+  "workspace": "/workspace",
+  "repo_hostpath": "D:/coding/dilate/fixtures/js-expiry",
+  "driver_cmd": [
+    "node",
+    "driver.js"
+  ]
+}

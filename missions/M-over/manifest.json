@@ -1,0 +1,22 @@
+{
+  "schema": "dilate.mission-manifest/1",
+  "mission_id": "M-over",
+  "hypothesis_id": "HYP-calendar-month-rollover",
+  "klass": "calendar_math",
+  "claim": "A subscription paid through December raises an invalid-month error instead of returning the next invoice date in January.",
+  "seam_ids": [
+    "SEAM-py-0003"
+  ],
+  "boundary_instants": [
+    "2026-12-31T23:59:59+00:00",
+    "2027-01-01T00:00:00+00:00"
+  ],
+  "priority": 0.82,
+  "image": "dilate/base:latest",
+  "workspace": "/workspace",
+  "repo_hostpath": "D:/coding/dilate/fixtures/py-calendar",
+  "driver_cmd": [
+    "python",
+    "driver.py"
+  ]
+}

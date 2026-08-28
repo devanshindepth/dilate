@@ -1,0 +1,23 @@
+{
+  "schema": "dilate.mission-manifest/1",
+  "mission_id": "M-0008",
+  "hypothesis_id": "HYP-0008",
+  "klass": "tz_naive",
+  "claim": "dayRolledOver gates the night batch on the LOCAL clock hour (<6) while stampOrder presents local-rendered fields as UTC: warping from a post-cutoff instant back to a pre-06:00 one flips night_batch while stamped_at stays pinned \u2014 the business path depends on wall rendering, not absolute time.",
+  "seam_ids": [
+    "SEAM-js-0006",
+    "SEAM-js-0005"
+  ],
+  "boundary_instants": [
+    "2027-01-15T06:15:00+00:00",
+    "2027-01-15T05:45:00+00:00"
+  ],
+  "priority": 0.75,
+  "image": "dilate/base:latest",
+  "workspace": "/workspace",
+  "repo_hostpath": "D:/coding/dilate/fixtures/js-tznaive",
+  "driver_cmd": [
+    "node",
+    "driver.js"
+  ]
+}

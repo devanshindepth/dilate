@@ -1,0 +1,69 @@
+{
+  "schema": "dilate.runs/1",
+  "run_id": "M-over-05c02b",
+  "mission_id": "M-over",
+  "hypothesis_id": "HYP-calendar-month-rollover",
+  "klass": "calendar_math",
+  "claim": "A subscription paid through December raises an invalid-month error instead of returning the next invoice date in January.",
+  "seam_ids": [
+    "SEAM-py-0003"
+  ],
+  "boundary_instant": "2026-12-31T23:59:59+00:00",
+  "diverged": true,
+  "diff": {
+    "clock_today": {
+      "baseline": "2026-08-24",
+      "warped": "2026-12-31"
+    },
+    "next_invoice_date": {
+      "baseline": "2026-09-24",
+      "warped": "2027-01-31"
+    },
+    "next_invoice_month": {
+      "baseline": 9,
+      "warped": 1
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T13:20:20.219418",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-over"
+      },
+      "exit_code": 0,
+      "stderr": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T13:20:20.219418",
+        "clock_today": "2026-08-24",
+        "next_invoice_date": "2026-09-24",
+        "next_invoice_month": 9,
+        "cycle_day_preserved": true,
+        "clamp_applied": false,
+        "amount_due_cents": 4900
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2026-12-31T23:59:59+00:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2026-12-31T23:59:59+00:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<+0000>0"
+      },
+      "exit_code": 0,
+      "stderr": "[dilate] mission=M-over-w virtual-epoch=2026-12-31T23:59:59+00:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2026-12-31T23:59:59+00:00 mode=fixed rate=1.0",
+      "snapshot": {
+        "clock_now": "2026-12-31T23:59:59",
+        "clock_today": "2026-12-31",
+        "next_invoice_date": "2027-01-31",
+        "next_invoice_month": 1,
+        "cycle_day_preserved": true,
+        "clamp_applied": false,
+        "amount_due_cents": 4900
+      }
+    }
+  ]
+}

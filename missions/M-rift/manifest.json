@@ -1,0 +1,22 @@
+{
+  "schema": "dilate.mission-manifest/1",
+  "mission_id": "M-rift",
+  "hypothesis_id": "HYP-daily-meeting-dst-drift",
+  "klass": "dst_arith",
+  "claim": "Adding 24 elapsed hours to a daily meeting instant shifts its local wall-clock time by one hour when DST begins or ends.",
+  "seam_ids": [
+    "SEAM-py-0006"
+  ],
+  "boundary_instants": [
+    "2026-03-08T06:30:00+00:00",
+    "2026-03-09T06:30:00+00:00"
+  ],
+  "priority": 0.86,
+  "image": "dilate/base:latest",
+  "workspace": "/workspace",
+  "repo_hostpath": "D:/coding/dilate/fixtures/py-dst",
+  "driver_cmd": [
+    "python",
+    "driver.py"
+  ]
+}

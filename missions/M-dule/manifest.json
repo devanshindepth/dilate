@@ -1,0 +1,22 @@
+{
+  "schema": "dilate.mission-manifest/1",
+  "mission_id": "M-dule",
+  "hypothesis_id": "HYP-cron-dst-schedule",
+  "klass": "sched_drift",
+  "claim": "The 02:00 cron job executes at different UTC times across DST and may skip or duplicate a local 02:00 occurrence.",
+  "seam_ids": [
+    "SEAM-py-0005"
+  ],
+  "boundary_instants": [
+    "2026-03-08T06:59:59+00:00",
+    "2026-03-08T07:00:00+00:00"
+  ],
+  "priority": 0.79,
+  "image": "dilate/base:latest",
+  "workspace": "/workspace",
+  "repo_hostpath": "D:/coding/dilate/fixtures/py-cron",
+  "driver_cmd": [
+    "python",
+    "driver.py"
+  ]
+}
