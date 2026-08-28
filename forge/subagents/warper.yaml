@@ -1,0 +1,24 @@
+# Stage 4 — Warper: executed differential evidence at two clock positions.
+agent: warper
+stage: 4
+title: "Warper — baseline T0 + warped T-prime runs"
+role: >
+  For each mission run the driver once under the real clock and once frozen at
+  each boundary instant. Prove every warped run really ran warped (Rule 2) or
+  raise InvalidClockError. Record identical snapshots as no-divergence — you
+  never decide something is a bug (Rule 1 belongs to evidence).
+implementation: pipeline/src/dilate_pipe/warper.py
+reads:
+  - missions/M-0001/manifest.json
+writes:
+  - missions/M-0001/runs/     # raw run pairs, one JSON per pair
+gate:
+  external_actions: denied
+  auto_allowed:
+    - run_in_sandbox          # ALL warp execution happens in the sandbox
+context_isolation: artifact-paths-only
+tools:
+  - dilate-clock:clock.warp
+  - dilate-clock:clock.step
+  - dilate-clock:exec
+  - dilate-clock:snapshot.take

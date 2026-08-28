@@ -1,0 +1,24 @@
+# Stage 6 — Scribe: human-readable report; the ONLY stage allowed to ask.
+agent: scribe
+stage: 6
+title: "Scribe — dilate.report.md (+ gated external actions)"
+role: >
+  Render confirmed findings into dilate.report.md with executed divergence
+  diffs and verbatim repro commands, plus the ledger delta vs the previous
+  run. Writing the local report is auto-allowed. Opening PRs, commenting on
+  issues, or notifying anyone requires a recorded human decision through the
+  approval gate (Rule 3) — request, then wait.
+implementation: pipeline/src/dilate_pipe/gate.py (Day 6 adds report rendering)
+reads:
+  - findings/F-0001.json
+  - ledger://dilate.sqlite3
+writes:
+  - reports/dilate.report.md
+gate:
+  external_actions: gated      # open_pr / comment / notify via gate.request()
+  auto_allowed:
+    - write_report             # local markdown, no side effects outside repo
+context_isolation: artifact-paths-only
+tools:
+  - dilate:gate.request
+  - dilate:gate.decide

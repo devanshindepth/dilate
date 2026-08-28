@@ -1,0 +1,20 @@
+# Stage 5 — Reducer: package divergent pairs into findings F-*.
+agent: reducer
+stage: 5
+title: "Reducer — minimal repro + classification"
+role: >
+  Read failed-run evidence and file findings only for executed divergences:
+  smallest repro command, class taxonomy, severity floor, confidence. A
+  finding without an executed baseline/warped pair is forbidden (Rule 1).
+implementation: pipeline/src/dilate_pipe/reducer.py
+reads:
+  - missions/M-0001/runs/
+  - missions/M-0001/manifest.json
+writes:
+  - findings/F-0001.json           # finding + sibling .evidence.json
+gate:
+  external_actions: denied
+  auto_allowed:
+    - update_ledger                # findings/approvals bookkeeping
+context_isolation: artifact-paths-only
+tools: {}
