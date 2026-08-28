@@ -1,0 +1,22 @@
+# Stage 1 — Scout: mechanical seam extraction, no judgment (Day 2).
+agent: scout
+stage: 1
+title: "Scout — tree-sitter clock-seam extraction"
+role: >
+  Parse the target repository and report every place observable behavior can
+  depend on the wall clock: expiry literals, DST arithmetic, naive reads,
+  calendar math, scheduler strings. Purely mechanical; no risk judgment and
+  no LLM calls. Seam ids are stable across runs so later stages and the
+  ledger can join on them.
+implementation: scanner/src/dilate_scan/
+reads:
+  - repo://target
+writes:
+  - artifacts/seams.json
+gate:
+  external_actions: denied
+  auto_allowed:
+    - update_ledger              # seams table upserts
+context_isolation: artifact-paths-only
+tools:
+  - dilate-scan CLI (python -m dilate_scan <repo>)

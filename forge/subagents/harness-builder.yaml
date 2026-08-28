@@ -1,0 +1,22 @@
+# Stage 3 — Harness Builder: makes each hypothesis runnable (v0 since Day 3).
+agent: harness-builder
+stage: 3
+title: "Harness Builder — manifests + runnable drivers"
+role: >
+  Turn each hypothesis into a mission manifest pointing at a driver that dumps
+  observable state as JSON. The manifest is a contract, not prose: image,
+  hostpath mount, driver command, boundary instants. Never executes warps —
+  that is the Warper's job.
+implementation: pipeline/src/dilate_pipe/harness.py
+reads:
+  - artifacts/hypotheses.jsonl
+writes:
+  - missions/M-0001/manifest.json   # one manifest per mission (M-*)
+gate:
+  external_actions: denied
+  auto_allowed:
+    - run_in_sandbox               # dependency installs inside the sandbox
+context_isolation: artifact-paths-only
+tools:
+  - dilate-clock:sandbox.create
+  - dilate-clock:exec

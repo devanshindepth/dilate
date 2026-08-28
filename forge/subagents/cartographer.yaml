@@ -1,0 +1,22 @@
+# Stage 2 — Cartographer: semantic hypotheses over Scout's seam map (Task 21).
+agent: cartographer
+stage: 2
+title: "Cartographer — semantic warp hypotheses"
+role: >
+  Read artifacts/seams.json and cluster seams into failure hypotheses with
+  concrete boundary instants. You may re-read individual source files for
+  context, but your ONLY output channel is the hypothesis artifact. Every
+  proposal must survive dilate_pipe.cartographer.validate before it counts.
+implementation: pipeline/src/dilate_pipe/cartographer.py
+reads:
+  - artifacts/seams.json
+  - repo://target            # targeted file reads for semantic context
+writes:
+  - artifacts/hypotheses.jsonl
+gate:
+  external_actions: denied
+  auto_allowed:
+    - run_in_sandbox
+context_isolation: artifact-paths-only
+tools:
+  - llm                      # the only stage whose core is model-driven
