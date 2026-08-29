@@ -1,0 +1,19 @@
+{
+  "id": "F-0068",
+  "run_id": "RUN-20260824-144114",
+  "mission_id": "M-0007",
+  "hypothesis_id": "HYP-0007",
+  "seam_ids": [
+    "SEAM-js-0003"
+  ],
+  "klass": "expiry",
+  "title": "Subscription.isActive compares new Date(HARDCODED_CUTOFF + 'T00:00:00Z') against the wall clock: crossing the hardcoded 2027-03-01 boundary flips every subscription's active flag to false and silently stops all renewals charging.",
+  "t_baseline": "2026-08-24T14:41:15.962Z",
+  "t_warped": "2027-03-01T00:00:01+00:00",
+  "divergence": "active_flags: {'cust-001': True, 'cust-002': True} -> {'cust-001': False, 'cust-002': False}; charges: [{'customer': 'cust-002', 'amount_cents': 4900, 'charged_at': '2026-08-24T14:41:15.961Z'}] -> []; total_charged_cents: 4900 -> 0",
+  "repro_cmd": "docker run --rm -v \"D:/coding/dilate/fixtures/js-expiry:/workspace\" -w /workspace -e DILATE_MISSION_ID=repro-M-0007 -e LD_PRELOAD=/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1 -e FAKETIME_NO_CACHE=1 -e \"FAKETIME=2027-03-01 00:00:01\" -e \"TZ=<+0000>0\" -e DILATE_EPOCH=\"2027-03-01T00:00:01+00:00\" -e DILATE_MODE=fixed dilate/base:latest node driver.js",
+  "severity": "high",
+  "confidence": 0.98,
+  "reducer_evidence_path": "D:\\coding\\dilate\\findings\\F-0068.evidence.json",
+  "human_status": "unreviewed"
+}

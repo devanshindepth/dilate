@@ -1,0 +1,20 @@
+{
+  "id": "F-0069",
+  "run_id": "RUN-20260824-144114",
+  "mission_id": "M-0008",
+  "hypothesis_id": "HYP-0008",
+  "seam_ids": [
+    "SEAM-js-0006",
+    "SEAM-js-0005"
+  ],
+  "klass": "tz_naive",
+  "title": "dayRolledOver gates the night batch on the LOCAL clock hour (<6) while stampOrder presents local-rendered fields as UTC: warping from a post-cutoff instant back to a pre-06:00 one flips night_batch while stamped_at stays pinned \u2014 the business path depends on wall rendering, not absolute time.",
+  "t_baseline": "2026-08-24T14:41:18.019Z",
+  "t_warped": "2027-01-15T06:15:00+00:00",
+  "divergence": "container_tz: '(unset)' -> '<+0000>0'; stamped_at: '2026-08-24T14:41:18' -> '2027-01-15T06:15:00'; stamped_utc: '2026-08-24T14:41:18Z' -> '2027-01-15T06:15:00Z'",
+  "repro_cmd": "docker run --rm -v \"D:/coding/dilate/fixtures/js-tznaive:/workspace\" -w /workspace -e DILATE_MISSION_ID=repro-M-0008 -e LD_PRELOAD=/usr/lib/x86_64-linux-gnu/faketime/libfaketime.so.1 -e FAKETIME_NO_CACHE=1 -e \"FAKETIME=2027-01-15 06:15:00\" -e \"TZ=<+0000>0\" -e DILATE_EPOCH=\"2027-01-15T06:15:00+00:00\" -e DILATE_MODE=fixed dilate/base:latest node driver.js",
+  "severity": "medium",
+  "confidence": 0.97,
+  "reducer_evidence_path": "D:\\coding\\dilate\\findings\\F-0069.evidence.json",
+  "human_status": "unreviewed"
+}

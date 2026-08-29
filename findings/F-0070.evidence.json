@@ -1,0 +1,63 @@
+{
+  "schema": "dilate.evidence/1",
+  "finding_id": "F-0070",
+  "run_id": "RUN-20260824-144114",
+  "run_pair": "M-0008-70628f",
+  "hypothesis_id": "HYP-0008",
+  "diff": {
+    "container_tz": {
+      "baseline": "(unset)",
+      "warped": "<+0000>0"
+    },
+    "night_batch": {
+      "baseline": false,
+      "warped": true
+    },
+    "stamped_at": {
+      "baseline": "2026-08-24T14:41:18",
+      "warped": "2027-01-15T05:45:00"
+    },
+    "stamped_utc": {
+      "baseline": "2026-08-24T14:41:18Z",
+      "warped": "2027-01-15T05:45:00Z"
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T14:41:18.019Z",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-0008"
+      },
+      "exit_code": 0,
+      "stderr_tail": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T14:41:18.019Z",
+        "container_tz": "(unset)",
+        "stamped_at": "2026-08-24T14:41:18",
+        "stamped_utc": "2026-08-24T14:41:18Z",
+        "night_batch": false
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2027-01-15T05:45:00+00:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2027-01-15T05:45:00+00:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<+0000>0"
+      },
+      "exit_code": 0,
+      "stderr_tail": "[dilate] mission=M-0008-w virtual-epoch=2027-01-15T05:45:00+00:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2027-01-15T05:45:00+00:00 mode=fixed rate=1",
+      "snapshot": {
+        "clock_now": "2027-01-15T05:45:00.000Z",
+        "container_tz": "<+0000>0",
+        "stamped_at": "2027-01-15T05:45:00",
+        "stamped_utc": "2027-01-15T05:45:00Z",
+        "night_batch": true
+      }
+    }
+  ]
+}

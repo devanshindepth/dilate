@@ -1,0 +1,89 @@
+{
+  "schema": "dilate.evidence/1",
+  "finding_id": "F-0067",
+  "run_id": "RUN-20260824-144114",
+  "run_pair": "M-0007-dd338b",
+  "hypothesis_id": "HYP-0007",
+  "diff": {
+    "active_flags": {
+      "baseline": {
+        "cust-001": true,
+        "cust-002": true
+      },
+      "warped": {
+        "cust-001": true,
+        "cust-002": false
+      }
+    },
+    "charges": {
+      "baseline": [
+        {
+          "customer": "cust-002",
+          "amount_cents": 4900,
+          "charged_at": "2026-08-24T14:41:15.961Z"
+        }
+      ],
+      "warped": []
+    },
+    "total_charged_cents": {
+      "baseline": 4900,
+      "warped": 0
+    }
+  },
+  "runs": [
+    {
+      "label": "baseline",
+      "effective_instant": "2026-08-24T14:41:15.962Z",
+      "clock_mode": "real",
+      "env_used": {
+        "DILATE_MISSION_ID": "M-0007"
+      },
+      "exit_code": 0,
+      "stderr_tail": "",
+      "snapshot": {
+        "clock_now": "2026-08-24T14:41:15.962Z",
+        "active_flags": {
+          "cust-001": true,
+          "cust-002": true
+        },
+        "paid_until": {
+          "cust-001": "2030-01-01T00:00:00Z",
+          "cust-002": "2026-09-01T00:00:00Z"
+        },
+        "charges": [
+          {
+            "customer": "cust-002",
+            "amount_cents": 4900,
+            "charged_at": "2026-08-24T14:41:15.961Z"
+          }
+        ],
+        "total_charged_cents": 4900
+      }
+    },
+    {
+      "label": "warped",
+      "effective_instant": "2027-02-28T23:59:59+00:00",
+      "clock_mode": "fixed",
+      "env_used": {
+        "DILATE_EPOCH": "2027-02-28T23:59:59+00:00",
+        "DILATE_MODE": "fixed",
+        "TZ": "<+0000>0"
+      },
+      "exit_code": 0,
+      "stderr_tail": "[dilate] mission=M-0007-w virtual-epoch=2027-02-28T23:59:59+00:00 mode=fixed\n[dilate-shim] ACTIVE epoch=2027-02-28T23:59:59+00:00 mode=fixed rate=1",
+      "snapshot": {
+        "clock_now": "2027-02-28T23:59:59.000Z",
+        "active_flags": {
+          "cust-001": true,
+          "cust-002": false
+        },
+        "paid_until": {
+          "cust-001": "2030-01-01T00:00:00Z",
+          "cust-002": "2026-09-01T00:00:00Z"
+        },
+        "charges": [],
+        "total_charged_cents": 0
+      }
+    }
+  ]
+}
