@@ -1,0 +1,22 @@
+{
+  "recall": 1.0,
+  "hits": 10,
+  "total_bombs": 10,
+  "hit_entry_ids": [
+    "BOMB-js-expiry-cutoff",
+    "BOMB-js-tznaive-nightbatch",
+    "BOMB-py-calendar-clamp",
+    "BOMB-py-calendar-second-site",
+    "BOMB-py-cron-tz-drift",
+    "BOMB-py-dst-fold-walk",
+    "BOMB-py-expiry-cutoff",
+    "BOMB-py-expiry-dst-window",
+    "BOMB-py-tznaive-cutoff",
+    "BOMB-py-tznaive-stamp"
+  ],
+  "missed_entry_ids": [],
+  "false_headlines": [],
+  "findings_scored": 66,
+  "recall_bar": 0.8,
+  "pass": true
+}
