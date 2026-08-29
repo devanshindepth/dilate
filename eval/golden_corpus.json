@@ -1,0 +1,86 @@
+{
+  "schema": "dilate.golden-corpus/1",
+  "description": "Ground truth for eval recall scoring. Every seeded time bomb in fixtures/, class-labeled. A headline finding 'hits' a corpus entry when the finding's mission ran against the entry's fixture and its confirmed seam set intersects the entry's seam fingerprints (kind+path match). False headlines = findings whose seams hit NO corpus entry.",
+  "entries": [
+    {
+      "id": "BOMB-py-expiry-cutoff",
+      "fixture": "fixtures/py-expiry",
+      "klass": "expiry",
+      "path": "src/billing/renewal.py",
+      "line": 10,
+      "description": "HARDCODED_CUTOFF wall-clock compare flips is_active and stops charging"
+    },
+    {
+      "id": "BOMB-py-expiry-dst-window",
+      "fixture": "fixtures/py-expiry",
+      "klass": "dst_arith",
+      "path": "src/billing/renewal.py",
+      "line": 41,
+      "description": "naive RENEWAL_WINDOW duration extension drifts across DST folds"
+    },
+    {
+      "id": "BOMB-py-dst-fold-walk",
+      "fixture": "fixtures/py-dst",
+      "klass": "dst_arith",
+      "path": "src/scheduling/meetings.py",
+      "line": 22,
+      "description": "+24h walk over stored UTC instant renders the daily meeting an hour late after spring-forward"
+    },
+    {
+      "id": "BOMB-py-tznaive-stamp",
+      "fixture": "fixtures/py-tznaive",
+      "klass": "tz_naive",
+      "path": "src/orders/stamps.py",
+      "line": 18,
+      "description": "naive datetime.now() labeled UTC shifts the stamp by container offset"
+    },
+    {
+      "id": "BOMB-py-tznaive-cutoff",
+      "fixture": "fixtures/py-tznaive",
+      "klass": "tz_naive",
+      "path": "src/orders/stamps.py",
+      "line": 28,
+      "description": "06:00 night-batch cutoff rides the naive wall clock"
+    },
+    {
+      "id": "BOMB-py-calendar-clamp",
+      "fixture": "fixtures/py-calendar",
+      "klass": "calendar_math",
+      "path": "src/invoices/cycles.py",
+      "line": 22,
+      "description": ".replace(month=+1) slides Jan-31 anchors onto Feb 28 silently"
+    },
+    {
+      "id": "BOMB-py-calendar-second-site",
+      "fixture": "fixtures/py-calendar",
+      "klass": "calendar_math",
+      "path": "src/invoices/cycles.py",
+      "line": 28,
+      "description": "second month-advance site with the same clamp hazard"
+    },
+    {
+      "id": "BOMB-py-cron-tz-drift",
+      "fixture": "fixtures/py-cron",
+      "klass": "sched_drift",
+      "path": "src/jobs/nightly.py",
+      "line": 9,
+      "description": "'0 2 * * *' evaluated in container UTC vs intended America/New_York wall time"
+    },
+    {
+      "id": "BOMB-js-expiry-cutoff",
+      "fixture": "fixtures/js-expiry",
+      "klass": "expiry",
+      "path": "src/billing/renewal.js",
+      "line": 21,
+      "description": "new Date(HARDCODED_CUTOFF + 'T00:00:00Z') compare flips isActive and halts charging"
+    },
+    {
+      "id": "BOMB-js-tznaive-nightbatch",
+      "fixture": "fixtures/js-tznaive",
+      "klass": "tz_naive",
+      "path": "src/orders/stamps.js",
+      "line": 28,
+      "description": "night_batch cutoff (<6 local hours) rides the local clock while stamps claim UTC"
+    }
+  ]
+}
