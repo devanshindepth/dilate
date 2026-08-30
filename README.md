@@ -292,7 +292,7 @@ dilate/
 
 - 🏛️ [System Architecture](docs/ARCHITECTURE.md)
 - 📋 [Implementation Plan](docs/PLAN.md)
-- 🎬 [3-Minute Demo Walkthrough](docs/DEMO_SCRIPT.md)
+- 🎬 [3-Minute Demo Walkthrough](https://youtu.be/Uk-z9MFkO6E)
 - 📝 [Changelog](CHANGELOG.md)
 - 📜 [Apache-2.0 License](LICENCE.md)
 
