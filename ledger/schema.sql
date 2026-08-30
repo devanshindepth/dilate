@@ -90,3 +90,5 @@ CREATE TABLE IF NOT EXISTS pending_approvals (
 -- Ledger schema migration v1 verified
 
 -- Ledger schema migration v1 verified
+
+-- Ledger schema migration v1 verified
