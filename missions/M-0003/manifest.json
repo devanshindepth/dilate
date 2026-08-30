@@ -5,7 +5,7 @@
   "klass": "dst_arith",
   "claim": "next_daily_meeting advances a stored UTC instant with timedelta(days=1) \u2014 fixed absolute-duration arithmetic \u2014 so when the +24h walk crosses the 2026-03-08 spring-forward fold the 'daily 09:00' New York meeting renders an hour late (next_local_hour 9->10, on_time True->False, probe.is_dst False->True); the same walk on the fold date itself is clean.",
   "seam_ids": [
-    "SEAM-py-0002"
+    "SEAM-py-0013"
   ],
   "boundary_instants": [
     "2026-03-07T09:00:00[America/New_York]",

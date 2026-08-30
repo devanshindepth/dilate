@@ -5,7 +5,7 @@
   "klass": "dst_arith",
   "claim": "process_renewals gates charging on a naive wall-clock window (paid_until - now < RENEWAL_WINDOW timedelta(days=30)) evaluated at DST-flavored local instants: eligibility flips abruptly across the 2026 spring-forward/fall-back boundaries, and the RENEWAL_WINDOW extension at renewal.py:41 is pure naive duration math whose drift only manifests once callers pass tz-aware datetimes (Day-4 scenario).",
   "seam_ids": [
-    "SEAM-py-0008"
+    "SEAM-py-0021"
   ],
   "boundary_instants": [
     "2026-03-07T12:00:00-05:00",

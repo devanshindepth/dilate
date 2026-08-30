@@ -323,7 +323,9 @@ dilate/
 
 ## 7. Out of scope for v1 (YAGNI)
 
-Java/Go language support · auto-fix *generation* beyond suggestion stubs · GUI (report.md + terminal suffice) · distributed tracing of prod systems · Windows/macOS host quirks (everything runs in Linux containers) · monorepo-scale performance tuning.
+Java/Go language support · auto-fix *generation* beyond suggestion stubs · distributed tracing of prod systems · Windows/macOS host quirks (everything runs in Linux containers) · monorepo-scale performance tuning.
+(GUI removed from this list post-v0.1: the `console/` control room is now an
+in-scope, production-supported component.)
 
 ## 8. Demo script (3 minutes)
 

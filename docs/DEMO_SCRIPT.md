@@ -8,7 +8,7 @@
 - Show Scout extracting clock seams across ASTs in milliseconds into `artifacts/seams.json`.
 
 ## 3. Virtual Clock Warp & Execution Proof (60s)
-- Run `python scripts/run_day6_pipeline.py`
+- Run `python scripts/run_pipeline.py` (or `python -m dilate_pipe`)
 - Show baseline run at $T_0$ passing cleanly, then virtual clock warping to $T'$ across expiration boundary.
 - Reducer minimizes the difference and records behavioral divergence in `reports/dilate.report.md`.
 

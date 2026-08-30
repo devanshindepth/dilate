@@ -18,12 +18,19 @@ missions/
 findings/
 reports/*.html
 *.sqlite3
-artifacts/run-state-*.json
+artifacts/run-state*.json
 artifacts/hypotheses.day5-subset.jsonl
 artifacts/cartographer-raw-sample.txt
+fixtures/**/artifacts/
+
+# Assistant & skill metadata
+.agents/
+.claude/
+skills-lock.json
 
 # OS / editor
 Thumbs.db
 .DS_Store
 .idea/
 .vscode/
+

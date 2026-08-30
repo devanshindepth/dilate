@@ -14,6 +14,13 @@ from pathlib import Path
 
 from dilate_scan.repo import LANG_BY_SUFFIX, scan_repo, write_json
 
+if sys.platform == "win32" and hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 
 def _summary(seams, repo: str) -> str:
     lines = [f"Scout — {len(seams)} clock seams in {repo}"]

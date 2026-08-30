@@ -5,8 +5,8 @@
   "klass": "tz_naive",
   "claim": "stamp_order reads naive datetime.now() and labels it UTC (stamped_utc), and the business-day cutoff (hour < 6) rides the same naive clock: warping from 06:15Z (cutoff passed, night_batch False) back to 05:45Z (still night, night_batch True) flips the batch decision while rewriting the order's stamped hour/date \u2014 an order stamped at these two clock positions takes different business paths.",
   "seam_ids": [
-    "SEAM-py-0001",
-    "SEAM-py-0002"
+    "SEAM-py-0022",
+    "SEAM-py-0023"
   ],
   "boundary_instants": [
     "2027-01-15T06:15:00+00:00",

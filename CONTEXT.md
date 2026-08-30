@@ -103,6 +103,9 @@ Temporal ledger: SQLite (runs, seams, hypotheses, missions, findings, approvals)
   need the `tzdata` apt package. Both are declared.
 - Docker Desktop cold start on this host can break container DNS for ~1 min;
   probe with `docker run --rm python:3.12-slim getent hosts deb.debian.org`.
+- Console GUI (post-v0.1): lives in `console/` as its own editable package;
+  the server hot-reloads `index.html` but NOT Python modules — restart
+  `python -m dilate_console` after touching `server.py`/`data.py`.
 
 ## Environment notes
 
@@ -117,4 +120,8 @@ Temporal ledger: SQLite (runs, seams, hypotheses, missions, findings, approvals)
 
 ## Out of scope for v1 (YAGNI — do not add)
 
-Java/Go support · auto-fix generation beyond suggestion stubs · GUI · prod-system tracing · Windows/macOS host quirks · monorepo performance tuning.
+Java/Go support · auto-fix generation beyond suggestion stubs · prod-system
+tracing · Windows/macOS host quirks · monorepo performance tuning.
+(GUI is NO LONGER on this list: the `console/` control room is in scope and
+production-supported. It stays a focused control room — not a dashboard
+framework.)

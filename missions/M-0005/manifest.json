@@ -5,8 +5,8 @@
   "klass": "calendar_math",
   "claim": "next_invoice_date uses .replace(month=+1): for a Jan-31 anchor Feb 31 does not exist so the clamp slides the invoice to Feb 28 (cycle_day_preserved False), while anchors on normal days keep the same-day-next-month contract; warping Jan 31 -> Feb 1 flips next_invoice_date/clamp_applied \u2014 silent month-end corruption with no exception.",
   "seam_ids": [
-    "SEAM-py-0003",
-    "SEAM-py-0004"
+    "SEAM-py-0010",
+    "SEAM-py-0011"
   ],
   "boundary_instants": [
     "2027-01-31T12:00:00+00:00",
