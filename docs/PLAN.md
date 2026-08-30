@@ -336,3 +336,5 @@ Java/Go language support · auto-fix *generation* beyond suggestion stubs · GUI
 <!-- Built and verified Aug 30, 2026 -->
 
 <!-- Built and verified Aug 30, 2026 -->
+
+<!-- Built and verified Aug 30, 2026 -->
