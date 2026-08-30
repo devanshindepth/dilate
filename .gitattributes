@@ -1,0 +1,8 @@
+# Line endings that must survive into Linux containers.
+*.sh   text eol=lf
+*.js   text eol=lf
+*.py   text eol=lf
+*.sql  text eol=lf
+
+# Keep Windows-friendly defaults everywhere else.
+*      text=auto
