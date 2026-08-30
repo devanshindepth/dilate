@@ -85,10 +85,10 @@ Temporal ledger: SQLite (runs, seams, hypotheses, missions, findings, approvals)
 - [x] Day 3 — Cartographer + Harness Builder + Warper + Reducer E2E pipeline on `fixtures/py-expiry` ✅
 - [x] Day 4 — Dynamic warp scenarios and fixtures for all 5 canonical bug classes ✅
 - [x] Day 5 — TrueForge subagents, SQLite temporal ledger persistence, human approval gates ✅
-- [x] Day 6 — JS support + MSR-151 calibrated golden corpus benchmark + Scribe reporter ✅ 223 tests
-- [ ] Day 7 — demo polish, cost dashboard, tag v0.1
+- [x] Day 6 — JS support + MSR-151 calibrated golden corpus benchmark + Scribe reporter ✅
+- [x] Day 7 — Unified CLI, cost dashboard, interactive demo (`py-billing`), docs & v0.1 release ✅ 223 tests
 
-## Day-6 lessons (do not relearn these)
+## Day-7 lessons (do not relearn these)
 
 - CPython imports `sitecustomize` by bare name — the shim FILE must be named
   `sitecustomize.py` (a `python_sitecustomize.py` copy is silently inert).
